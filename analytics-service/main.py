@@ -1,5 +1,3 @@
-"""EventIQ analytics service: exposes analytics over the shared Oracle database."""
-
 import logging
 
 import oracledb
@@ -8,12 +6,13 @@ from fastapi.responses import JSONResponse
 
 from database import get_connection
 from eda import router as eda_router
+from prediction import router as prediction_router
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="EventIQ Analytics Service")
 app.include_router(eda_router)
-
+app.include_router(prediction_router)
 
 @app.get("/health")
 def health():
