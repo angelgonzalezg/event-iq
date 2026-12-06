@@ -41,6 +41,12 @@ uv run python seed_data.py --truncate --seed
 
 Then open the notebook in your IDE and choose the `analytics-service/.venv` interpreter (`ipykernel` and `matplotlib` are development dependencies), or run it in JupyterLab without adding anything to the project: `uv run --with jupyterlab==4.6.6 jupyter lab ../docs/analysis.ipynb`.
 
+## Revenue forecast (proof of concept)
+
+- `GET /analytics/revenue-forecast?capacity=500` returns `{"capacity": 500, "estimated_revenue": ..., "trained_on_events": ...}`: the estimated revenue of an event with that capacity. A capacity that is missing, not a number or not greater than zero answers `422`; if Oracle is unreachable, or fewer than two events with sales exist, it answers `503`.
+
+The model is a proof of concept: a straight line (`LinearRegression`) from capacity to revenue, fitted to the events that have paid tickets. It is **retrained on every call**, nothing is saved, and it is **not evaluated** (no train/test split, no error metric). In the synthetic data larger events earn more, so larger capacities give higher estimates; the numbers show that trend and are not a reliable forecast. The code is in `prediction.py`.
+
 ## Tests
 
 ```bash
