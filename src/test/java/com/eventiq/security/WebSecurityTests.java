@@ -28,6 +28,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.eventiq.events.AttendeeService;
 import com.eventiq.events.EventService;
+import com.eventiq.events.RegistrationService;
 import com.eventiq.payments.TicketTypeService;
 
 @WebMvcTest
@@ -41,6 +42,9 @@ class WebSecurityTests {
 
 	@MockitoBean
 	private EventService eventService;
+
+	@MockitoBean 
+	private RegistrationService registrationService;
 
 	@MockitoBean
 	private AttendeeService attendeeService;
