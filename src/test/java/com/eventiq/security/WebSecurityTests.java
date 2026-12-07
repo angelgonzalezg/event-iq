@@ -30,6 +30,7 @@ import com.eventiq.events.AttendeeService;
 import com.eventiq.events.EventService;
 import com.eventiq.events.RegistrationService;
 import com.eventiq.payments.TicketTypeService;
+import com.eventiq.events.EventInsightsService;
 
 @WebMvcTest
 @Import({ SecurityConfig.class, JwtTokenService.class })
@@ -51,6 +52,9 @@ class WebSecurityTests {
 
 	@MockitoBean
 	private TicketTypeService ticketTypeService;
+
+	@MockitoBean
+	private EventInsightsService eventInsightsService;
 
 	@Test
 	void redirectsAnAnonymousVisitorToLogin() throws Exception {
