@@ -71,6 +71,7 @@ The main technical decisions are recorded as ADRs in [`docs/adr/`](docs/adr/READ
 | [ADR-007](docs/adr/007-uv-for-python-dependencies.md) | uv for Python and the analytics service dependencies | Accepted |
 | [ADR-008](docs/adr/008-pinned-versions.md) | Pinned versions everywhere, changed only through pull requests | Accepted |
 | [ADR-009](docs/adr/009-layered-testing-strategy.md) | Layered tests, with Oracle Database Free in Testcontainers | Proposed |
+| [ADR-010](docs/adr/010-rag-retrieval-and-prompt-strategy.md) | Single-query SQL retrieval and grounded prompt strategy for the AI assistant | Proposed |
 
 ---
 
